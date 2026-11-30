@@ -1,128 +1,29 @@
-# Watch – Полноценная платформа онлайн-кинотеатра
+### LANGUAGE - [RU](README.ru.md) | **EN**
 
-Этот репозиторий содержит полноценную full-stack реализацию платформы онлайн-кинотеатра, включающую:
+# Watch
 
-- **FastAPI backend**
-- **Vanilla JS + HTML/CSS frontend**
-- **PostgreSQL database**
-- **JWT authentication (HS256 + individual password salts)**
-- **Docker Compose**
-- **Locust load testing**
+Watch is a film catalog with search, movie details, user accounts, favorites, watch history, and reviews. The FastAPI backend stores user data in PostgreSQL and retrieves movie metadata from TMDB. The browser interface uses vanilla JavaScript, HTML, and CSS.
 
----
+## Run locally
 
-## 🚀 Основные возможности
+1. Install Docker with Docker Compose.
+2. In the root `.env` file, set `TMDB_API_KEY` to your TMDB API key, set `SECRET_KEY` to a unique value for signing JWTs, and set `USE_TMDB_CACHE=false` for live movie data. Keep your local values out of commits.
+3. From the repository root, run:
 
-### **Backend (FastAPI)**
-- Регистрация и авторизация пользователей  
-  - Пароли хэшируются через Passlib (`bcrypt`)  
-  - JWT-токены подписываются **HS256**  
-  - Для каждого пользователя применяется **уникальная соль**, генерируемая Passlib  
-- Просмотр фильмов, популярные подборки, поиск  
-- Система избранного  
-- История просмотров  
-- Система отзывов и рейтингов  
-- Покрытие тестами (`pytest`)
-
-### **Frontend**
-- На чистом JS без фреймворков  
-- Авторизация, регистрация, просмотр карточек фильмов  
-- Страница избранного  
-- История просмотров  
-- Отзывы + выставление рейтинга  
-- Модульный UI (собственный компонентный подход)
-
-### **Load testing**
-- Папка `locust/`  
-- Тестирование производительности API  
-- Модель пользователя `WatchUser`  
-- Подключение к backend через сервисное имя Docker: `http://backend:8000`
-
----
-
-## 🐳 Docker Compose
-
-Проект разворачивается в 3 контейнерах:
-
-```
-backend      → FastAPI + Uvicorn
-frontend     → Nginx static frontend
-db           → PostgreSQL
-locust       → Load testing dashboard
-```
-
-Старт проекта:
-
-```bash
+~~~sh
 docker compose up --build
-```
+~~~
 
-Backend будет доступен:  
-```
-http://localhost:8000
-```
+| Component | Address |
+| --- | --- |
+| Web interface | http://localhost:8080 |
+| FastAPI documentation | http://localhost:8000/docs |
+| Locust | http://localhost:8089 |
 
-Frontend:  
-```
-http://localhost:8080
-```
+Docker Compose configures the PostgreSQL connection for the backend. To try the cached responses in [backend/cache/tmdb](backend/cache/tmdb), set `USE_TMDB_CACHE=true`. The cache covers a limited set of requests.
 
-Locust:  
-```
-http://localhost:8089
-```
+## Test the project
 
----
+With the dependencies from [requirements.txt](requirements.txt) installed, run `python -m pytest -q` from the repository root. The API load scenarios are in [locust/load_test.py](locust/load_test.py) and can be run from the Locust UI.
 
-## 🔧 Переменные окружения
-
-Все значения берутся из `.env` в корне:
-
-| Переменная | Значение |
-|-----------|----------|
-| `SECRET_KEY` | Ключ для подписи JWT (**HS256**) |
-| `DATABASE_URL` | URL подключения PostgreSQL |
-| `TMDB_API_KEY` | Ключ TMDB |
-| `USE_TMDB_CACHE` | `true/false` — включить режим тестирования |
-
-Пример `.env`:
-
-```
-SECRET_KEY=supersecretjwt
-DATABASE_URL=postgresql://postgres:admin@db:5432/watch
-TMDB_API_KEY=YOUR_KEY
-USE_TMDB_CACHE=false
-```
-
----
-
-## 🧪 Запуск тестов
-
-```
-# unit tests
-pytest -v
-
-# load testing
-available after the docker build on http://localhost:8089
-```
-
-Покрытие:
-
-```
-pytest --cov=backend
-```
-
----
-
-## ✨ Примечания
-
-- В проекте используются безопасные JWT-токены HS256  
-- Для хеширования паролей применяется **bcrypt + соль Passlib + глобальная соль проекта**
-- Все интерфейсы разделены по слоям: API → Services → Models → Frontend  
-- Проект полностью готов к деплою через Docker
-
----
-
-## 📜 Лицензия
-
-MIT
+[MIT license](LICENSE)
