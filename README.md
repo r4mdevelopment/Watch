@@ -4,6 +4,30 @@
 
 Watch is a film catalog with search, movie details, user accounts, favorites, watch history, and reviews. The FastAPI backend stores user data in PostgreSQL and retrieves movie metadata from TMDB. The browser interface uses vanilla JavaScript, HTML, and CSS.
 
+## What you can do
+
+- Browse popular films, search by title, and filter the catalog by genre.
+- Open a film page to see its poster, synopsis, genres, and TMDB rating.
+- Create an account to save favorites and leave written reviews with a score out of 10. The profile shows favorites, recently opened film pages, and reviews.
+
+The film page embeds external video providers. Playback depends on the provider and may be unavailable.
+
+## Screenshots
+
+Captured locally with the TMDB cache. The interface is in Russian.
+
+### Home page
+
+![Home page](docs/screenshots/01-home.png)
+
+### Film catalog
+
+![Film catalog](docs/screenshots/02-catalog.png)
+
+### Search results for Avatar
+
+![Search results for Avatar](docs/screenshots/03-search.png)
+
 ## Run locally
 
 1. Install Docker with Docker Compose.
